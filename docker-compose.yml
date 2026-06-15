@@ -1,0 +1,18 @@
+services:
+  minicpm-o:
+    image: bowen3131/minicpm-o-demo:latest
+    container_name: minicpm-o-demo
+    ports:
+      - "8006:8006"
+    volumes:
+      - ./workspace:/workspace
+    environment:
+      - GATEWAY_PROTO=https
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['0']
+              capabilities: [gpu]
+    restart: unless-stopped
