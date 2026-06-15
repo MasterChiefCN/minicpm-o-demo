@@ -1,6 +1,6 @@
 services:
   minicpm-o:
-    image: bowen3131/minicpm-o-demo:latest
+    image: bowen3131/minicpm-o-demo:awq
     container_name: minicpm-o-demo
     ports:
       - "8006:8006"
